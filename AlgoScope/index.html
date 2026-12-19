@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141925">
+    <title>AlgoScope | DSA Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+    <aside>
+        <a class="brand" href="#"><span class="mark">A</span> AlgoScope</a>
+        <nav id="navigation" aria-label="Algorithms"></nav>
+        <div class="aside-bottom">
+            <button id="theme" class="secondary">Switch theme</button>
+            <button id="install" class="secondary">Install app</button>
+        </div>
+    </aside>
+    <main>
+        <header>
+            <div>
+                <span id="group" class="eyebrow"></span>
+                <h1 id="title"></h1>
+                <p id="description"></p>
+            </div>
+            <div class="complexity">
+                <div><small>Time (worst)</small><strong id="time"></strong></div>
+                <div><small>Auxiliary space</small><strong id="space"></strong></div>
+            </div>
+        </header>
+        <section class="panel controls">
+            <div class="input-group">
+                <label for="input" id="inputLabel">Array</label>
+                <input id="input" value="42, 17, 68, 9, 31, 55, 24, 80" autocomplete="off">
+            </div>
+            <div id="operandGroup" class="input-group compact" hidden>
+                <label for="operand" id="operandLabel">Value</label>
+                <input id="operand" value="31">
+            </div>
+            <div id="operationGroup" class="input-group compact" hidden>
+                <label for="operation">Operation</label>
+                <select id="operation"></select>
+            </div>
+            <button id="random" class="secondary">Randomize</button>
+            <button id="prepare" class="primary">Apply input</button>
+            <p id="error" role="alert" hidden></p>
+        </section>
+        <div class="workspace">
+            <section class="panel visual">
+                <div class="section-head">
+                    <h2>Visualization</h2>
+                    <span id="stepCount"></span>
+                </div>
+                <div id="viz" class="viz" aria-label="Current visualization"></div>
+                <div id="message" class="message" role="status"></div>
+                <div id="stats" class="stats"></div>
+                <div class="timeline">
+                    <input id="seek" type="range" min="0" max="0" value="0" aria-label="Animation step">
+                </div>
+                <div class="transport">
+                    <button id="reset" class="secondary" title="Reset">↺ Reset</button>
+                    <button id="previous" class="secondary" aria-label="Previous step">◀</button>
+                    <button id="play" class="primary">▶ Play</button>
+                    <button id="next" class="secondary" aria-label="Next step">▶|</button>
+                    <label class="speed">Speed <input id="speed" type="range" min="1" max="10" value="5"></label>
+                </div>
+                <button id="commit" class="secondary" hidden>Use resulting structure as input</button>
+            </section>
+            <section class="panel explanation">
+                <h2>Algorithm steps</h2>
+                <ol id="pseudocode"></ol>
+                <div class="legend">
+                    <span><i class="active-color"></i> Current</span>
+                    <span><i class="done-color"></i> Visited / found</span>
+                </div>
+                <h2>Implementation</h2>
+                <div class="code-head">
+                    <select id="language" aria-label="Programming language">
+                        <option value="java">Java</option>
+                        <option value="python">Python</option>
+                    </select>
+                    <button id="copy" class="secondary">Copy</button>
+                </div>
+                <pre id="code"></pre>
+            </section>
+        </div>
+    </main>
+    <script src="algorithms.js"></script>
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
